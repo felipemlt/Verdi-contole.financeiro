@@ -112,7 +112,7 @@ function Dashboard({ transactions, period }: DashboardProps) {
 
   return (
     <div className="flex flex-col gap-4 md:gap-6">
-      <div className="grid gap-5 lg:grid-cols-5 lg:gap-6">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-5 lg:gap-6">
         <BalanceHero balanceCents={data.balanceCents} className="lg:col-span-3" />
         <QuickActions className="lg:col-span-2" />
       </div>
@@ -146,7 +146,7 @@ function Dashboard({ transactions, period }: DashboardProps) {
         />
       </div>
 
-      <div className="grid gap-4 md:gap-6 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-5">
         <SectionCard
           title="Movimentações"
           icon={LineChart}

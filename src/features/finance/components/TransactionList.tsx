@@ -27,7 +27,7 @@ function TransactionRow({ transaction, showDate }: TransactionRowProps) {
   const isIncome = transaction.type === "income";
 
   return (
-    <li className="group flex items-center gap-3 rounded-2xl px-2 py-2.5 transition-colors hover:bg-muted/70">
+    <li className="group flex min-w-0 items-center gap-2.5 rounded-2xl px-2 py-2.5 transition-colors hover:bg-muted/70 sm:gap-3">
       <CategoryIcon categoryId={transaction.categoryId} />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold text-foreground">{transaction.description}</p>
@@ -40,7 +40,7 @@ function TransactionRow({ transaction, showDate }: TransactionRowProps) {
         cents={isIncome ? transaction.amountCents : -transaction.amountCents}
         signed
         tone={isIncome ? "income" : "neutral"}
-        className="text-sm font-semibold"
+        className="shrink-0 text-sm font-semibold"
       />
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
@@ -48,7 +48,7 @@ function TransactionRow({ transaction, showDate }: TransactionRowProps) {
             variant="ghost"
             size="icon-sm"
             aria-label={`Ações para ${transaction.description}`}
-            className="text-muted-foreground"
+            className="shrink-0 text-muted-foreground"
           >
             <MoreHorizontal />
           </Button>

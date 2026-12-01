@@ -22,6 +22,19 @@ export function useTransactions(repository: TransactionRepository = transactionR
   });
 }
 
+export function useAccountTransactions(
+  userId: string | null | undefined,
+  repository: TransactionRepository = transactionRepository,
+) {
+  return useQuery({
+    queryKey: getTransactionsQueryKey(userId ?? undefined),
+    queryFn: () => repository.list(),
+    enabled: Boolean(userId),
+    retry: false,
+    staleTime: 30_000,
+  });
+}
+
 export function useTransactionsSync(repository: TransactionRepository = transactionRepository): void {
   const queryClient = useQueryClient();
   const user = useAuthenticatedUser();

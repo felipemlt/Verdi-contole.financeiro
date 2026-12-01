@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from "recharts";
 
 import { ChartContainer } from "@/components/ui/chart";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import type { CashflowSeries } from "../../model/calculations";
 import { formatCompactCurrency } from "../../model/money";
@@ -16,11 +17,12 @@ interface IncomeExpenseBarChartProps {
 }
 
 export function IncomeExpenseBarChart({ series }: IncomeExpenseBarChartProps) {
+  const isMobile = useIsMobile();
   const { granularity, points } = series;
 
   return (
-    <ChartContainer config={cashflowChartConfig} className="aspect-auto h-72 w-full">
-      <BarChart data={points} margin={{ top: 8, right: 4, left: 0, bottom: 0 }} barGap={3}>
+    <ChartContainer config={cashflowChartConfig} className="aspect-auto h-64 w-full sm:h-72">
+      <BarChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }} barGap={3}>
         <CartesianGrid vertical={false} strokeDasharray="4 4" />
         <XAxis
           dataKey="key"
@@ -33,7 +35,7 @@ export function IncomeExpenseBarChart({ series }: IncomeExpenseBarChartProps) {
         <YAxis
           tickLine={false}
           axisLine={false}
-          width={72}
+          width={isMobile ? 58 : 72}
           tickFormatter={(value: number) => formatCompactCurrency(value)}
         />
         <Tooltip

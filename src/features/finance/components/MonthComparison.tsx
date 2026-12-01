@@ -58,7 +58,7 @@ export function MonthComparison({ months }: MonthComparisonProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {metrics.map(({ label, key, higherIsBetter }) => (
           <div key={key} className="rounded-2xl bg-muted/70 p-4">
             <p className="text-xs font-medium text-muted-foreground">{label}</p>

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildCashflowSeries,
   buildMonthlySummaries,
+  calculateAccountSummary,
   calculateAvailableBalance,
   calculateIndicators,
   calculateTotals,
@@ -53,6 +54,22 @@ describe("totals", () => {
       "2026-11-21",
     );
     expect(balance).toBe(500000);
+  });
+
+  it("calculates account summary totals up to today excluding future movements", () => {
+    const summary = calculateAccountSummary(
+      [
+        tx("income", 201013, "2026-11-27"),
+        tx("expense", 30934, "2026-11-29"),
+        tx("expense", 2000, "2026-12-01"),
+      ],
+      "2026-11-30",
+    );
+    expect(summary).toEqual({
+      incomeCents: 201013,
+      expenseCents: 30934,
+      netCents: 170079,
+    });
   });
 });
 

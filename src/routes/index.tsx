@@ -11,7 +11,7 @@ import {
   Smartphone,
   Wallet,
 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { GuillochePattern } from "@/components/common/GuillochePattern";
@@ -19,6 +19,10 @@ import { Brand } from "@/components/layout/Brand";
 import { Button } from "@/components/ui/button";
 import { signOutUser } from "@/features/auth/auth-actions";
 import { usePublicAuthSession } from "@/features/auth/use-auth-session";
+import { useAccountTransactions } from "@/features/finance/hooks/use-transactions";
+import { calculateAccountSummary } from "@/features/finance/model/calculations";
+import { toISODate } from "@/features/finance/model/dates";
+import { formatCurrency } from "@/features/finance/model/money";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -85,7 +89,25 @@ function PresentationPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const { user, isLoading } = usePublicAuthSession();
+  const accountQuery = useAccountTransactions(user?.id);
   const [signingOut, setSigningOut] = useState(false);
+
+  const accountSummary = useMemo(() => {
+    if (!user || !accountQuery.data) return null;
+    return calculateAccountSummary(accountQuery.data, toISODate(new Date()));
+  }, [user, accountQuery.data]);
+
+  const isLoadingSummary = Boolean(user) && accountQuery.isPending;
+  const hasSummaryError = Boolean(user) && accountQuery.isError;
+  const balanceText = hasSummaryError
+    ? "—"
+    : formatCurrency(accountSummary?.netCents ?? 0);
+  const incomeText = hasSummaryError
+    ? "—"
+    : formatCurrency(accountSummary?.incomeCents ?? 0);
+  const expenseText = hasSummaryError
+    ? "—"
+    : formatCurrency(accountSummary?.expenseCents ?? 0);
 
   const handleSignOut = async () => {
     if (signingOut) return;
@@ -141,8 +163,8 @@ function PresentationPage() {
           </div>
         </header>
 
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-8 md:px-8 md:pb-28 md:pt-14 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
+        <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-5 pb-20 pt-8 md:px-8 md:pb-28 md:pt-14 lg:grid-cols-12">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-hero-accent">
               Controle financeiro pessoal
             </p>
@@ -172,7 +194,7 @@ function PresentationPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl border border-hero-foreground/15 bg-hero-foreground/[0.07] p-6 shadow-hero backdrop-blur-sm sm:p-7">
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-hero-muted">
                 <span>Resumo da conta</span>
@@ -182,28 +204,51 @@ function PresentationPage() {
                 </span>
               </div>
               <p className="mt-5 text-xs text-hero-muted">Saldo disponível</p>
-              <p className="tabular mt-1 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                R$ 0,00
-              </p>
+              {isLoadingSummary ? (
+                <div
+                  aria-label="Carregando saldo da conta"
+                  className="mt-2 h-9 w-40 animate-pulse rounded-xl bg-hero-foreground/15 sm:h-10"
+                />
+              ) : (
+                <p className="tabular mt-1 truncate font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+                  {balanceText}
+                </p>
+              )}
 
               <div className="mt-6 grid grid-cols-2 gap-3 border-t border-hero-foreground/15 pt-5">
-                <div className="rounded-2xl bg-hero-foreground/[0.06] p-3.5">
+                <div className="min-w-0 rounded-2xl bg-hero-foreground/[0.06] p-3.5">
                   <span className="inline-flex items-center gap-1.5 text-xs text-hero-muted">
                     <ArrowDownLeft className="h-3.5 w-3.5 text-hero-accent" aria-hidden />
                     Entradas
                   </span>
-                  <p className="tabular mt-1.5 font-display text-base font-semibold">R$ 0,00</p>
+                  {isLoadingSummary ? (
+                    <div className="mt-2 h-5 w-24 animate-pulse rounded-lg bg-hero-foreground/15" />
+                  ) : (
+                    <p className="tabular mt-1.5 truncate font-display text-base font-semibold">
+                      {incomeText}
+                    </p>
+                  )}
                 </div>
-                <div className="rounded-2xl bg-hero-foreground/[0.06] p-3.5">
+                <div className="min-w-0 rounded-2xl bg-hero-foreground/[0.06] p-3.5">
                   <span className="inline-flex items-center gap-1.5 text-xs text-hero-muted">
                     <ArrowUpRight className="h-3.5 w-3.5 text-hero-muted" aria-hidden />
                     Saídas
                   </span>
-                  <p className="tabular mt-1.5 font-display text-base font-semibold">R$ 0,00</p>
+                  {isLoadingSummary ? (
+                    <div className="mt-2 h-5 w-24 animate-pulse rounded-lg bg-hero-foreground/15" />
+                  ) : (
+                    <p className="tabular mt-1.5 truncate font-display text-base font-semibold">
+                      {expenseText}
+                    </p>
+                  )}
                 </div>
               </div>
               <p className="mt-4 text-[11px] text-hero-muted/80">
-                Ao entrar, você vê apenas as suas movimentações reais.
+                {hasSummaryError
+                  ? "Não foi possível carregar o resumo agora. Abra seu painel para tentar novamente."
+                  : user
+                    ? "Considera todas as movimentações até hoje."
+                    : "Ao entrar, você vê apenas as suas movimentações reais."}
               </p>
             </div>
           </div>
@@ -221,7 +266,7 @@ function PresentationPage() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
           {HIGHLIGHTS.map(({ icon: Icon, title, description }) => (
             <div key={title} className="surface-card p-6">
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-soft text-primary">
@@ -235,7 +280,7 @@ function PresentationPage() {
       </section>
 
       <section className="border-y border-border bg-card">
-        <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-5 py-16 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center">
           <div className="space-y-4 lg:col-span-5">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-soft text-primary">
               <ShieldCheck className="h-5 w-5" aria-hidden />
@@ -248,7 +293,7 @@ function PresentationPage() {
               consiga visualizar, criar, editar ou excluir suas movimentações.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-7">
             {PRIVACY_PILLARS.map(({ title, description }) => (
               <div key={title} className="space-y-2">
                 <h3 className="font-display text-base font-semibold text-foreground">{title}</h3>

@@ -27,7 +27,7 @@ export function CategoryBreakdown({ shares, totalCents }: CategoryBreakdownProps
   }
 
   return (
-    <div className="grid items-center gap-6 md:grid-cols-[minmax(0,15rem)_1fr]">
+    <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,15rem)_1fr]">
       <CategoryDonutChart shares={shares} totalCents={totalCents} />
       <ul className="flex flex-col gap-3">
         {shares.map(({ categoryId, totalCents: categoryTotal, share }) => (

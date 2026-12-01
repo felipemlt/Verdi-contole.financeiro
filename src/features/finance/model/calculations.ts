@@ -53,11 +53,18 @@ export function calculateTotals(transactions: readonly Transaction[]): Totals {
   return totals;
 }
 
+export function calculateAccountSummary(
+  transactions: readonly Transaction[],
+  todayISO: string,
+): Totals {
+  return calculateTotals(transactions.filter((t) => t.date <= todayISO));
+}
+
 export function calculateAvailableBalance(
   transactions: readonly Transaction[],
   todayISO: string,
 ): number {
-  return calculateTotals(transactions.filter((t) => t.date <= todayISO)).netCents;
+  return calculateAccountSummary(transactions, todayISO).netCents;
 }
 
 export function filterByRange(

@@ -150,7 +150,7 @@ function Analytics({ transactions, period }: AnalyticsProps) {
         )}
       </SectionCard>
 
-      <div className="grid gap-4 md:gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:gap-6 xl:grid-cols-2">
         <SectionCard title="Gastos por categoria" icon={PieChart} description={rangeLabel}>
           <CategoryBreakdown shares={data.categoryShares} totalCents={data.totals.expenseCents} />
         </SectionCard>

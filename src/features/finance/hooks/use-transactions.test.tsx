@@ -8,7 +8,11 @@ import { AuthenticatedUserProvider } from "@/features/auth/auth-context";
 
 import type { TransactionRepository } from "../data";
 import type { Transaction, TransactionInput } from "../model/types";
-import { useTransactionMutations, useTransactions } from "./use-transactions";
+import {
+  useAccountTransactions,
+  useTransactionMutations,
+  useTransactions,
+} from "./use-transactions";
 
 function createMemoryRepository(initial: Transaction[]): TransactionRepository {
   let items = [...initial];
@@ -105,5 +109,56 @@ describe("useTransactions account isolation", () => {
     await waitFor(() => expect(hookB.result.current.isSuccess).toBe(true));
     expect(hookB.result.current.data).toHaveLength(1);
     expect(hookB.result.current.data?.[0]?.description).toBe("Aluguel B");
+  });
+
+  it("fetches account summary only when a signed-in user id is present", async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    let listCalls = 0;
+    const repo: TransactionRepository = {
+      ...createMemoryRepository([
+        {
+          id: "tx-1",
+          type: "income",
+          description: "Salário",
+          amountCents: 139356,
+          categoryId: "salary",
+          date: "2026-11-27",
+          createdAt: "2026-11-27T10:00:00.000Z",
+          updatedAt: "2026-11-27T10:00:00.000Z",
+        },
+      ]),
+      async list() {
+        listCalls += 1;
+        return [
+          {
+            id: "tx-1",
+            type: "income",
+            description: "Salário",
+            amountCents: 139356,
+            categoryId: "salary",
+            date: "2026-11-27",
+            createdAt: "2026-11-27T10:00:00.000Z",
+            updatedAt: "2026-11-27T10:00:00.000Z",
+          },
+        ];
+      },
+    };
+
+    const plainWrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+
+    const signedOut = renderHook(() => useAccountTransactions(null, repo), {
+      wrapper: plainWrapper,
+    });
+    expect(signedOut.result.current.fetchStatus).toBe("idle");
+    expect(listCalls).toBe(0);
+
+    const signedIn = renderHook(() => useAccountTransactions("user-a", repo), {
+      wrapper: plainWrapper,
+    });
+    await waitFor(() => expect(signedIn.result.current.isSuccess).toBe(true));
+    expect(listCalls).toBe(1);
+    expect(signedIn.result.current.data?.[0]?.amountCents).toBe(139356);
   });
 });

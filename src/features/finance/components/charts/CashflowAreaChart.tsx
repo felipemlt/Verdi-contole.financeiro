@@ -2,6 +2,7 @@ import { useId } from "react";
 import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 
 import { ChartContainer } from "@/components/ui/chart";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 import type { CashflowSeries } from "../../model/calculations";
 import { formatCompactCurrency } from "../../model/money";
@@ -18,11 +19,12 @@ interface CashflowAreaChartProps {
 
 export function CashflowAreaChart({ series }: CashflowAreaChartProps) {
   const gradientId = useId().replace(/:/g, "");
+  const isMobile = useIsMobile();
   const { granularity, points } = series;
 
   return (
-    <ChartContainer config={cashflowChartConfig} className="aspect-auto h-64 w-full">
-      <AreaChart data={points} margin={{ top: 8, right: 4, left: 0, bottom: 0 }}>
+    <ChartContainer config={cashflowChartConfig} className="aspect-auto h-60 w-full sm:h-64">
+      <AreaChart data={points} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
         <defs>
           {(["incomeCents", "expenseCents"] as const).map((key) => (
             <linearGradient key={key} id={`${gradientId}-${key}`} x1="0" y1="0" x2="0" y2="1">
@@ -43,7 +45,7 @@ export function CashflowAreaChart({ series }: CashflowAreaChartProps) {
         <YAxis
           tickLine={false}
           axisLine={false}
-          width={72}
+          width={isMobile ? 58 : 72}
           tickFormatter={(value: number) => formatCompactCurrency(value)}
         />
         <Tooltip
