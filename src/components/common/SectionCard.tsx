@@ -24,8 +24,8 @@ export function SectionCard({
     <section
       className={cn("surface-card animate-rise flex min-w-0 flex-col p-4 sm:p-5 md:p-6", className)}
     >
-      <div className="mb-5 flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+      <div className="mb-5 flex items-start justify-between gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           {Icon && (
             <span
               aria-hidden
@@ -35,7 +35,9 @@ export function SectionCard({
             </span>
           )}
           <div className="min-w-0">
-            <h2 className="truncate text-base font-semibold text-foreground">{title}</h2>
+            <h2 className="truncate text-[15px] font-semibold text-foreground sm:text-base">
+              {title}
+            </h2>
             {description && (
               <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>
             )}

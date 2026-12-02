@@ -11,4 +11,5 @@
 - [x] Apresentação e login com Google, sem cadastro adicional de perfil
 - [x] Banco na nuvem e API autenticada com receitas/despesas isoladas por usuário
 - [x] Proteção de acesso, limpeza de dados ao sair e testes de isolamento
-- [ ] Verificação do fluxo autenticado completo após login com Google (depende de login interativo do usuário na pré-visualização, pois a criação automática de sessão de teste falhou no ambiente)
+- [x] Verificação do fluxo autenticado completo após login com Google
+- [x] Resumo real da conta conectada na tela inicial e correção do layout dos gráficos no celular
