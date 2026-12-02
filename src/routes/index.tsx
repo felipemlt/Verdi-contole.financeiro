@@ -99,15 +99,9 @@ function PresentationPage() {
 
   const isLoadingSummary = Boolean(user) && accountQuery.isPending;
   const hasSummaryError = Boolean(user) && accountQuery.isError;
-  const balanceText = hasSummaryError
-    ? "—"
-    : formatCurrency(accountSummary?.netCents ?? 0);
-  const incomeText = hasSummaryError
-    ? "—"
-    : formatCurrency(accountSummary?.incomeCents ?? 0);
-  const expenseText = hasSummaryError
-    ? "—"
-    : formatCurrency(accountSummary?.expenseCents ?? 0);
+  const balanceText = hasSummaryError ? "—" : formatCurrency(accountSummary?.netCents ?? 0);
+  const incomeText = hasSummaryError ? "—" : formatCurrency(accountSummary?.incomeCents ?? 0);
+  const expenseText = hasSummaryError ? "—" : formatCurrency(accountSummary?.expenseCents ?? 0);
 
   const handleSignOut = async () => {
     if (signingOut) return;

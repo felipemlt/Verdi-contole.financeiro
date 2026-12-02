@@ -3,13 +3,7 @@ import { createContext, useContext, type ReactNode } from "react";
 
 const AuthenticatedUserContext = createContext<User | null>(null);
 
-export function AuthenticatedUserProvider({
-  user,
-  children,
-}: {
-  user: User;
-  children: ReactNode;
-}) {
+export function AuthenticatedUserProvider({ user, children }: { user: User; children: ReactNode }) {
   return (
     <AuthenticatedUserContext.Provider value={user}>{children}</AuthenticatedUserContext.Provider>
   );

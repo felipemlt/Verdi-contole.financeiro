@@ -22,7 +22,12 @@ function createMemoryRepository(initial: Transaction[]): TransactionRepository {
     },
     async create(input: TransactionInput) {
       const now = "2026-11-26T12:00:00.000Z";
-      const created: Transaction = { id: `tx-${items.length + 1}`, ...input, createdAt: now, updatedAt: now };
+      const created: Transaction = {
+        id: `tx-${items.length + 1}`,
+        ...input,
+        createdAt: now,
+        updatedAt: now,
+      };
       items = [created, ...items];
       return created;
     },
@@ -43,7 +48,13 @@ function createMemoryRepository(initial: Transaction[]): TransactionRepository {
 }
 
 function makeUser(id: string): User {
-  return { id, app_metadata: {}, user_metadata: {}, aud: "authenticated", created_at: "2026-11-26T00:00:00Z" };
+  return {
+    id,
+    app_metadata: {},
+    user_metadata: {},
+    aud: "authenticated",
+    created_at: "2026-11-26T00:00:00Z",
+  };
 }
 
 function createWrapper(queryClient: QueryClient, user: User) {

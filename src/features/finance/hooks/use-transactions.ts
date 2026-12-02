@@ -35,7 +35,9 @@ export function useAccountTransactions(
   });
 }
 
-export function useTransactionsSync(repository: TransactionRepository = transactionRepository): void {
+export function useTransactionsSync(
+  repository: TransactionRepository = transactionRepository,
+): void {
   const queryClient = useQueryClient();
   const user = useAuthenticatedUser();
   const queryKey = getTransactionsQueryKey(user?.id);

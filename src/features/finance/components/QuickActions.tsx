@@ -62,12 +62,7 @@ export function QuickActions({ className }: { className?: string }) {
         onClick={() => openCreate("income")}
         className={tileClass}
       >
-        <TileContent
-          icon={ArrowDownLeft}
-          tone="income"
-          label="Receita"
-          detail="Nova entrada"
-        />
+        <TileContent icon={ArrowDownLeft} tone="income" label="Receita" detail="Nova entrada" />
       </button>
       <button
         type="button"
@@ -78,20 +73,10 @@ export function QuickActions({ className }: { className?: string }) {
         <TileContent icon={ArrowUpRight} tone="expense" label="Despesa" detail="Nova saída" />
       </button>
       <Link to="/movimentacoes" className={tileClass}>
-        <TileContent
-          icon={ReceiptText}
-          tone="primary"
-          label="Extrato"
-          detail="Ver histórico"
-        />
+        <TileContent icon={ReceiptText} tone="primary" label="Extrato" detail="Ver histórico" />
       </Link>
       <Link to="/analises" className={tileClass}>
-        <TileContent
-          icon={ChartPie}
-          tone="primary"
-          label="Análises"
-          detail="Ver gráficos"
-        />
+        <TileContent icon={ChartPie} tone="primary" label="Análises" detail="Ver gráficos" />
       </Link>
     </nav>
   );
