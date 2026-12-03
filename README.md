@@ -1,248 +1,493 @@
-# Verdi - Controle Financeiro 
+# VERDI — PERSONAL FINANCE MANAGEMENT PLATFORM
 
-Objetivo: Desenvolver um aplicativo web de controle financeiro pessoal, com identidade visual própria, inspirado na experiência de aplicativos bancários modernos, utilizando verde e branco como cores principais.
+## 1. VISÃO GERAL DO PRODUTO
 
-O aplicativo será utilizado exclusivamente por um usuário.
+Desenvolva e aprimore o **Verdi**, uma plataforma web de gestão financeira pessoal, com identidade visual própria, experiência premium e arquitetura de software organizada.
 
-1. Identidade visual e design
+**Nome:** Verdi  
+**Categoria:** Personal Finance Management  
+**Público:** Uso pessoal e individual  
+**Objetivo:** Permitir o controle completo das receitas, despesas, saldo, economia e evolução financeira por meio de uma interface intuitiva, moderna e funcional.
 
-Design profissional, minimalista e elegante.
+O Verdi deve transmitir organização, confiança, clareza, controle e maturidade financeira.
 
-Inspirado na experiência visual de bancos digitais, sem copiar suas identidades.
+Não desenvolver apenas um protótipo visual. O resultado deve ser uma aplicação funcional, consistente e preparada para evolução.
 
-Verde como cor predominante e branco como cor secundária.
+**IMPORTANTE:** Se já existir um projeto, examine sua estrutura e funcionalidades antes de realizar qualquer alteração. Preserve os recursos que já funcionam e evolua o produto sem reconstruções desnecessárias.
 
-Verde-escuro para destaques e botões.
+---
 
-Cards modernos com cantos arredondados.
+## 2. DIREÇÃO CRIATIVA E IDENTIDADE VISUAL
 
-Ícones profissionais e consistentes.
+Crie uma identidade visual exclusiva para o Verdi.
 
-Animações suaves em botões, transições e interações.
+### Conceito visual
 
-Gráficos modernos e interativos.
+- Minimalismo sofisticado.
+- Estética inspirada em plataformas financeiras digitais premium.
+- Interface limpa, elegante e profissional.
+- Hierarquia visual muito bem definida.
+- Uso estratégico de espaços em branco.
+- Tipografia moderna e altamente legível.
+- Elementos visuais discretos e consistentes.
+- Animações sutis e naturais.
 
-Excelente experiência visual tanto em celulares quanto em computadores.
+### Paleta de cores
 
-Interface limpa, sem excesso de informações.
+Utilizar verde e branco como identidade principal.
 
-Evitar completamente aparência genérica ou artificial de interfaces geradas por IA.
+- Verde principal: #16865A
+- Verde escuro: #105C42
+- Verde suave: #E8F5EE
+- Branco: #FFFFFF
+- Fundo: #F7F9F8
+- Texto principal: #17231D
+- Texto secundário: #77847C
+- Vermelho para despesas e alertas.
+- Tons neutros para divisões e elementos secundários.
 
-2. Estrutura do aplicativo
+Evitar excesso de cores, gradientes exagerados, sombras pesadas e efeitos desnecessários.
 
-Criar três páginas principais:
+### Componentes visuais
 
-PÁGINA 1 — INÍCIO
+- Cards com bordas discretas e arredondamento consistente.
+- Botões com estados de hover, active, focus e disabled.
+- Ícones profissionais e padronizados.
+- Gráficos com boa legibilidade.
+- Modais elegantes.
+- Tabelas organizadas.
+- Feedback visual para todas as ações.
+- Skeleton loading quando necessário.
 
-Apresentar um painel financeiro contendo:
+Não utilizar emojis como substitutos de ícones profissionais.
 
-Saldo total disponível.
+O resultado não pode apresentar aparência de dashboard genérico produzido automaticamente por IA.
 
-Total de receitas.
+---
 
-Total de despesas.
+## 3. ARQUITETURA DE NAVEGAÇÃO
 
-Total economizado.
+Desenvolver três áreas principais, com navegação clara e consistente.
 
-Gráfico de movimentações financeiras.
+### PÁGINA 01 — DASHBOARD
 
-Últimas transações realizadas.
+Criar uma visão geral da situação financeira.
 
-Botão para adicionar receita.
+#### Cabeçalho
 
-Botão para adicionar despesa.
+- Logotipo e nome Verdi.
+- Identificação da página atual.
+- Seletor de período.
+- Acesso rápido às configurações.
+- Data atual.
 
-Seletor para visualizar movimentações por período.
+#### Indicadores financeiros
 
-PÁGINA 2 — ANÁLISES
+Apresentar quatro indicadores principais:
 
-Criar uma página dedicada à apresentação de dados financeiros.
+1. Saldo disponível.
+2. Total de receitas.
+3. Total de despesas.
+4. Total economizado.
 
-Apresentar:
+Cada indicador deve apresentar:
 
-Quanto dinheiro entrou.
+- Valor atualizado.
+- Identificação clara.
+- Ícone correspondente.
+- Comparação com o período anterior, quando houver dados suficientes.
+- Indicação visual positiva ou negativa quando aplicável.
 
-Quanto dinheiro saiu.
+#### Gráfico principal
 
-Quanto dinheiro foi economizado.
+Criar um gráfico interativo de movimentações financeiras.
 
-Gráfico de receitas versus despesas.
+Permitir visualizar:
 
-Comparação financeira entre meses.
+- Receitas.
+- Despesas.
+- Evolução do saldo.
+- Comparação entre períodos.
 
-Distribuição de gastos por categorias.
+Disponibilizar filtros por semana, mês, trimestre e ano.
 
-Indicadores de desempenho financeiro.
+#### Últimas movimentações
 
-PÁGINA 3 — MOVIMENTAÇÕES
+Exibir as transações mais recentes, contendo:
 
-Permitir:
+- Descrição.
+- Categoria.
+- Data.
+- Tipo de movimentação.
+- Valor.
 
-Cadastrar receitas.
+Incluir acesso para visualizar todas as movimentações.
 
-Cadastrar despesas.
+#### Ações rápidas
 
-Informar descrição e valor.
+- Adicionar receita.
+- Adicionar despesa.
+- Consultar análises.
+- Visualizar movimentações.
 
-Selecionar categoria.
+---
 
-Informar data.
+### PÁGINA 02 — ANÁLISES FINANCEIRAS
 
-Editar movimentações.
+Criar uma área dedicada à interpretação dos dados financeiros.
 
-Excluir movimentações.
+O objetivo é transformar movimentações em informações úteis para tomada de decisão.
 
-Filtrar por receitas, despesas e períodos.
+#### Indicadores
 
-Todas as movimentações devem atualizar automaticamente os indicadores e gráficos das outras páginas.
+- Total recebido.
+- Total gasto.
+- Economia acumulada.
+- Média mensal de despesas.
+- Média mensal de receitas.
+- Percentual de economia.
+- Categoria com maior gasto.
 
-3. Engenharia e qualidade do código
+#### Visualizações
+
+Implementar:
+
+1. Gráfico de receitas versus despesas.
+2. Gráfico de evolução financeira mensal.
+3. Gráfico de distribuição de despesas por categoria.
+4. Comparação entre meses.
+5. Indicadores de evolução financeira.
+
+#### Inteligência financeira
+
+Criar uma seção de insights automáticos baseados exclusivamente nos dados registrados.
+
+Exemplos:
+
+- Categoria com maior concentração de gastos.
+- Aumento ou redução das despesas.
+- Evolução da economia.
+- Comparação com o mês anterior.
+- Identificação de períodos com maiores despesas.
+
+Não apresentar recomendações sem dados suficientes.
+
+Os insights devem ser calculados a partir das movimentações reais, sem geração de números fictícios.
+
+---
+
+### PÁGINA 03 — MOVIMENTAÇÕES
+
+Criar uma área completa de gerenciamento financeiro.
+
+#### Cadastro de movimentações
+
+Permitir registrar receitas e despesas.
+
+Campos:
+
+- Tipo: Receita ou Despesa.
+- Descrição.
+- Valor.
+- Categoria.
+- Data.
+- Observações opcionais.
+
+#### Categorias de receitas
+
+- Salário.
+- Freelance.
+- Serviços.
+- Investimentos.
+- Outros recebimentos.
+
+#### Categorias de despesas
+
+- Alimentação.
+- Transporte.
+- Moradia.
+- Saúde.
+- Educação.
+- Lazer.
+- Tecnologia.
+- Assinaturas.
+- Compras.
+- Outros.
+
+#### Gerenciamento
+
+- Criar movimentações.
+- Editar movimentações.
+- Excluir movimentações.
+- Consultar detalhes.
+- Pesquisar por descrição.
+- Filtrar por categoria.
+- Filtrar por tipo.
+- Filtrar por período.
+- Ordenar por data e valor.
+
+Implementar confirmação antes de excluir qualquer registro.
+
+Todas as alterações devem atualizar automaticamente os indicadores, gráficos e informações do dashboard.
+
+---
+
+## 4. REGRAS DE NEGÓCIO E PRECISÃO FINANCEIRA
 
 Esta seção é obrigatória.
 
-Desenvolva o projeto seguindo rigorosamente boas práticas de engenharia de software.
+Implementar uma lógica financeira centralizada, consistente e testável.
 
-Utilizar React, TypeScript e Tailwind CSS.
+### Regras de cálculo
 
-Criar componentes reutilizáveis.
+**Saldo disponível:**
 
-Manter uma arquitetura organizada e escalável.
+Total de receitas menos total de despesas, considerando todas as movimentações registradas.
 
-Evitar códigos duplicados e desnecessários.
+**Total economizado:**
 
-Evitar dependências desnecessárias.
+Receitas menos despesas no período selecionado.
 
-Utilizar tipagem adequada no TypeScript.
+**Percentual de economia:**
 
-Implementar tratamento de erros.
+\`(Receitas - Despesas) / Receitas × 100\`
 
-Validar todos os campos dos formulários.
+Quando não houver receitas, apresentar um estado adequado, sem divisão por zero.
 
-Impedir valores financeiros inválidos.
+### Requisitos
 
-Evitar erros de cálculo e inconsistências nos indicadores.
+- Utilizar cálculos centralizados.
+- Evitar duplicação de regras financeiras.
+- Trabalhar com valores monetários em centavos inteiros para evitar problemas de precisão decimal.
+- Formatar os valores em Real brasileiro (BRL).
+- Utilizar datas no padrão brasileiro.
+- Tratar corretamente períodos, meses e anos.
+- Não contar movimentações duas vezes.
+- Não permitir valores negativos ou iguais a zero.
+- Não permitir campos obrigatórios vazios.
+- Não apresentar gráficos com dados inventados.
+- Tratar corretamente períodos sem movimentações.
 
-Não utilizar funções obsoletas.
+**Importante:** Os filtros devem afetar os indicadores e gráficos correspondentes de maneira consistente.
 
-Não deixar botões sem funcionalidade.
+---
 
-Não deixar páginas incompletas.
+## 5. ENGENHARIA DE SOFTWARE
 
-Não inserir comentários desnecessários no código.
+Utilizar obrigatoriamente:
 
-Não utilizar códigos provisórios ou soluções improvisadas.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Componentes reutilizáveis.
+- Estrutura modular.
+- Separação entre interface, regras de negócio e persistência.
+- Tipagem rigorosa.
 
-4. Segurança
+### Organização sugerida
 
-Mesmo sendo inicialmente apenas Front-end, aplicar boas práticas de segurança:
+Separar o projeto em módulos:
 
-Validar e sanitizar entradas do usuário.
+- components/
+- pages/
+- layouts/
+- hooks/
+- services/
+- types/
+- utils/
+- contexts/
 
-Prevenir vulnerabilidades de XSS.
+Criar componentes independentes para:
 
-Evitar utilização de funções inseguras.
+- Cards financeiros.
+- Gráficos.
+- Tabelas.
+- Formulários.
+- Modais.
+- Filtros.
+- Navegação.
+- Indicadores.
 
-Não armazenar senhas ou credenciais no navegador.
+Não concentrar toda a aplicação em um único arquivo.
 
-Não expor chaves secretas.
+Evitar componentes excessivamente grandes, lógica duplicada, dependências desnecessárias e abstrações sem utilidade.
 
-Não inserir informações sensíveis diretamente no código.
+---
 
-Implementar tratamento seguro de dados.
+## 6. PERSISTÊNCIA E FUNCIONAMENTO
 
-Evitar manipulação insegura do DOM.
+Nesta primeira versão, desenvolver exclusivamente o Front-end.
 
-Preparar a arquitetura para futura autenticação.
-
-Importante: não simular segurança de backend. A segurança real dos dados financeiros deverá ser implementada posteriormente com Supabase, autenticação e políticas de acesso adequadas.
-
-5. Funcionamento do Front-end
-
-Nesta primeira etapa, desenvolver exclusivamente o Front-end.
-
-Não configurar Supabase ainda.
-
-Não criar banco de dados.
+### Armazenamento
 
 Utilizar localStorage para persistência temporária.
 
-Garantir que os dados continuem disponíveis após atualizar a página.
+Requisitos:
 
-Implementar todas as funcionalidades dos botões.
+- Os dados devem permanecer após atualizar a página.
+- Criar uma estrutura de dados organizada e versionada.
+- Implementar leitura e gravação centralizadas.
+- Tratar erros de leitura e gravação.
+- Tratar dados inválidos ou corrompidos.
+- Evitar perda acidental de informações.
+- Atualizar a interface após cada alteração.
 
-Garantir navegação funcional entre as três páginas.
+Criar uma camada de serviço para armazenamento, evitando acesso direto ao localStorage em diversos componentes.
 
-Atualizar automaticamente os gráficos e indicadores.
+### Limites desta versão
 
-Implementar validações nos formulários.
+Não implementar:
 
-6. Preparação para o futuro
+- Supabase.
+- Banco de dados externo.
+- Autenticação.
+- Integração bancária.
+- Sincronização em nuvem.
+- APIs financeiras externas.
 
-Organizar o projeto pensando em uma futura integração com Supabase.
+A aplicação será utilizada por um único usuário, em ambiente local.
 
-A estrutura deverá permitir posteriormente:
+**Atenção:** localStorage é apenas persistência local e não oferece proteção real para dados financeiros sensíveis. Não apresentar esse armazenamento como seguro ou equivalente a um backend protegido.
 
-Autenticação de usuário.
+---
 
-Banco de dados PostgreSQL.
+## 7. EXPERIÊNCIA RESPONSIVA
 
-Sincronização de movimentações.
+Desenvolver com abordagem mobile-first.
 
-Armazenamento seguro na nuvem.
+### Desktop
 
-Recuperação de dados em diferentes dispositivos.
+- Sidebar organizada.
+- Dashboard com boa distribuição dos cards.
+- Gráficos amplos.
+- Tabelas completas.
+- Aproveitamento inteligente do espaço.
 
-Não implementar essas funcionalidades agora.
+### Mobile
 
-7. Verificação e testes
+- Navegação adaptada.
+- Cards reorganizados.
+- Gráficos responsivos.
+- Formulários confortáveis.
+- Botões acessíveis ao toque.
+- Tabelas adaptadas sem cortes.
+- Nenhuma rolagem horizontal indesejada.
 
-Antes de considerar o projeto concluído:
+Garantir funcionamento em diferentes tamanhos de tela.
 
-Verificar possíveis erros de TypeScript.
+---
 
-Verificar erros de compilação.
+## 8. SEGURANÇA E PROTEÇÃO
 
-Verificar importações e dependências.
+Aplicar boas práticas de desenvolvimento seguro:
 
-Testar todas as funcionalidades.
+- Validar entradas no cliente.
+- Evitar inserção insegura de conteúdo HTML.
+- Prevenir XSS.
+- Não utilizar eval ou funções inseguras.
+- Não armazenar credenciais.
+- Não expor chaves secretas.
+- Não manipular DOM de forma insegura.
+- Tratar dados persistidos como entradas não confiáveis.
 
-Testar os formulários.
+Preparar a arquitetura para futura autenticação e autorização.
 
-Testar os cálculos financeiros.
+Não afirmar que o aplicativo possui segurança de backend nesta versão.
 
-Testar a atualização dos gráficos.
+---
 
-Testar a navegação.
+## 9. PREPARAÇÃO PARA SUPABASE
 
-Verificar a responsividade.
+A arquitetura deve permitir futura migração para Supabase.
 
-Corrigir os problemas encontrados.
+Planejar uma camada de persistência independente da interface.
 
-Não declarar funcionalidades concluídas sem verificar seu funcionamento.
+No futuro, deverá ser possível substituir o armazenamento local por:
 
-INSTRUÇÃO FINAL:
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Database.
+- Row Level Security (RLS).
+- Sincronização entre dispositivos.
 
-Priorize qualidade de código, precisão, desempenho, segurança e experiência do usuário. Desenvolva uma aplicação realmente funcional, não apenas uma demonstração visual. Evite alterações desnecessárias, improvisações e implementações que não foram solicitadas.
+Não implementar nenhuma dessas integrações agora.
 
-This project was built with [Lovable](https://lovable.dev).
+Evitar dependência direta dos componentes em localStorage.
 
-**Live app**: https://verde-money-compass.lovable.app
+---
 
-## Build with Lovable
+## 10. QUALIDADE, TESTES E VALIDAÇÃO
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/bb89651d-eb1d-4beb-a2ae-d171f75be330).
+Antes de finalizar, realizar uma revisão técnica completa.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+### Verificar
 
-## Development
+- Erros de TypeScript.
+- Erros de compilação.
+- Importações incorretas.
+- Dependências desnecessárias.
+- Componentes quebrados.
+- Problemas de responsividade.
+- Navegação.
+- Formulários.
+- Validação dos campos.
+- Operações de cadastro.
+- Edição e exclusão.
+- Persistência após atualização.
+- Cálculos financeiros.
+- Filtros.
+- Atualização dos gráficos.
+- Estados vazios.
+- Tratamento de erros.
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Criar testes para as regras financeiras e principais operações de movimentação.
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+Não considerar uma funcionalidade concluída apenas porque sua interface foi criada.
+
+---
+
+## 11. CRITÉRIOS DE ENTREGA
+
+O Verdi deve ser entregue com:
+
+- Identidade visual consistente.
+- Três páginas completas.
+- Navegação funcional.
+- Dashboard atualizado em tempo real após alterações.
+- Análises baseadas em dados reais.
+- Gerenciamento completo de movimentações.
+- Persistência funcional.
+- Responsividade.
+- Código organizado.
+- Ausência de erros críticos.
+- Preparação para expansão futura.
+
+### INSTRUÇÃO FINAL
+
+Atue como uma equipe experiente de engenharia de software, design de produto e desenvolvimento frontend.
+
+Antes de implementar:
+
+1. Analise o projeto existente.
+2. Identifique a arquitetura atual.
+3. Identifique funcionalidades que já funcionam.
+4. Apresente um plano de implementação.
+5. Preserve o que estiver correto.
+
+Implemente com atenção à qualidade técnica e visual.
+
+Não altere funcionalidades existentes sem necessidade.
+
+Não remova componentes funcionais.
+
+Não substitua funcionalidades reais por simulações.
+
+Não invente dados financeiros.
+
+Não deixe botões sem ação.
+
+Não utilize soluções provisórias.
+
+Não adicione recursos que não foram solicitados.
+
+**O resultado esperado é um produto financeiro pessoal com aparência premium, funcionamento confiável, código sustentável e experiência de utilização profissional.**
