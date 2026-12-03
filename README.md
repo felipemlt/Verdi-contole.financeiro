@@ -1,4 +1,4 @@
-Desenvolva e aprimore o **Verdi**, um aplicativo web de controle financeiro pessoal, com design premium, minimalista e identidade visual própria.
+# Verdi - Controle financeiro 
 
 ### 1. Design e identidade visual
 
