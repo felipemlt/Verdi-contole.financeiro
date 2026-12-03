@@ -1,4 +1,4 @@
-# Verdi - Controle financeiro 
+# Verdi - Controle financeiro pessoal 
 
 ### 1. Design e identidade visual
 
